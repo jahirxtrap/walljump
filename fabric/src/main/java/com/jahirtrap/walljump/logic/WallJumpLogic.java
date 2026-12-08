@@ -28,7 +28,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -230,15 +230,13 @@ public class WallJumpLogic {
     }
 
     private static void playHitSound(Entity entity, BlockPos blockPos) {
-        BlockState state = entity.level().getBlockState(blockPos);
-        SoundType soundtype = state.getBlock().getSoundType(state);
-        entity.playSound(soundtype.getHitSound(), soundtype.getVolume() * 0.25F, soundtype.getPitch());
+        BlockSoundSet sounds = entity.level().getBlockState(blockPos).getSounds(entity.level());
+        sounds.hitSound().ifPresent(sound -> entity.playSound(sound, sounds.volume() * 0.25F, sounds.pitch()));
     }
 
     private static void playBreakSound(Entity entity, BlockPos blockPos) {
-        BlockState state = entity.level().getBlockState(blockPos);
-        SoundType soundtype = state.getBlock().getSoundType(state);
-        entity.playSound(soundtype.getFallSound(), soundtype.getVolume() * 0.5F, soundtype.getPitch());
+        BlockSoundSet sounds = entity.level().getBlockState(blockPos).getSounds(entity.level());
+        sounds.fallSound().ifPresent(sound -> entity.playSound(sound, sounds.volume() * 0.5F, sounds.pitch()));
     }
 
     private static void spawnWallParticle(Entity entity, BlockPos blockPos) {

@@ -7,7 +7,6 @@ import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 
 @Environment(EnvType.CLIENT)
 public class FallingSoundInstance extends AbstractTickableSoundInstance {
@@ -25,7 +24,7 @@ public class FallingSoundInstance extends AbstractTickableSoundInstance {
     public void tick() {
         var length = (float) player.getDeltaMovement().lengthSqr();
         if (player.isAlive() && length >= 0.7) {
-            this.volume = Mth.clamp((length - 0.7f) / 4, 0, 1);
+            this.volume = Math.clamp((length - 0.7f) / 4, 0f, 1f);
             this.pitch = (volume > 0.8) ? (1 + (volume - 0.8f)) : 1;
         } else this.stop();
     }
